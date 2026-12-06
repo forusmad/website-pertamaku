@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Pertamaku</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #172033;
+        }
+
+        header {
+            background: #101d35;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            color: #55d6be;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #142746, #176b87);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            line-height: 1.7;
+        }
+
+        .hero button {
+            margin-top: 30px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            background: #55d6be;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        footer {
+            padding: 25px;
+            text-align: center;
+            background: #101d35;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>MY WEBSITE</h2>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Selamat Datang!</h1>
+
+        <p>
+            Ini adalah website pertama saya.
+            Saya sedang belajar membuat website
+            profesional menggunakan GitHub.
+        </p>
+
+        <button onclick="alert('Selamat datang di website saya!')">
+            Mulai Sekarang
+        </button>
+    </section>
+
+    <footer id="tentang">
+        © 2026 Website Pertamaku
+    </footer>
+
+</body>
+</html>
