@@ -2,111 +2,305 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Website Pertamaku</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creative Arena</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #172033;
-        }
+body {
+  background: #090d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
 
-        header {
-            background: #101d35;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
+header {
+  height: 75px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #11182a;
+  border-bottom: 1px solid #28334c;
+}
 
-        header h2 {
-            color: #55d6be;
-        }
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #a78bfa;
+}
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin-left: 20px;
-        }
+nav a {
+  color: #d1d5e5;
+  text-decoration: none;
+  margin-left: 20px;
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 30px;
-            background: linear-gradient(135deg, #142746, #176b87);
-            color: white;
-        }
+.hero {
+  text-align: center;
+  padding: 45px 15px 25px;
+}
 
-        .hero h1 {
-            font-size: 45px;
-            margin-bottom: 20px;
-        }
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
 
-        .hero p {
-            font-size: 18px;
-            max-width: 600px;
-            line-height: 1.7;
-        }
+.hero span {
+  color: #a78bfa;
+}
 
-        .hero button {
-            margin-top: 30px;
-            padding: 14px 28px;
-            border: none;
-            border-radius: 8px;
-            background: #55d6be;
-            cursor: pointer;
-            font-size: 16px;
-        }
+.hero p {
+  color: #aab3c8;
+  line-height: 1.7;
+}
 
-        footer {
-            padding: 25px;
-            text-align: center;
-            background: #101d35;
-            color: white;
-        }
-    </style>
+.studio {
+  max-width: 1100px;
+  margin: 25px auto 60px;
+  padding: 20px;
+  background: #141c30;
+  border: 1px solid #303b55;
+  border-radius: 15px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 16px;
+}
+
+.tool {
+  background: #26324a;
+  color: white;
+  border: 1px solid #46536e;
+  border-radius: 7px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.tool.active {
+  background: #7654d9;
+}
+
+input[type="color"] {
+  width: 42px;
+  height: 38px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+input[type="range"] {
+  width: 100px;
+}
+
+.canvas-wrap {
+  width: 100%;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.instructions {
+  color: #aab3c8;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+.submit {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #929db5;
+  border-top: 1px solid #28334c;
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h2>MY WEBSITE</h2>
-        <nav>
-            <a href="#">Home</a>
-            <a href="#tentang">Tentang</a>
-        </nav>
-    </header>
+<header>
+  <div class="logo">CREATIVE ARENA</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#studio">Drawing Studio</a>
+  </nav>
+</header>
 
-    <section class="hero">
-        <h1>Selamat Datang!</h1>
+<section class="hero" id="home">
+  <h1>Unleash Your <span>Creativity</span></h1>
+  <p>
+    Draw, Create, Compete.
+    <br>
+    Tunjukkan kreativitasmu kepada dunia!
+  </p>
+</section>
 
-        <p>
-            Ini adalah website pertama saya.
-            Saya sedang belajar membuat website
-            profesional menggunakan GitHub.
-        </p>
+<section class="studio" id="studio">
+  <h2 style="margin-bottom:18px">🎨 Drawing Studio</h2>
 
-        <button onclick="alert('Selamat datang di website saya!')">
-            Mulai Sekarang
-        </button>
-    </section>
+  <div class="toolbar">
+    <button class="tool active" id="brush">🖌️ Kuas</button>
+    <button class="tool" id="eraser">🧽 Penghapus</button>
 
-    <footer id="tentang">
-        © 2026 Website Pertamaku
-    </footer>
+    <label>Warna</label>
+    <input type="color" id="color" value="#171717">
+
+    <label>Ukuran</label>
+    <input type="range" id="size"
+      min="1" max="40" value="5">
+
+    <button class="tool" id="undo">↶ Undo</button>
+    <button class="tool" id="clear">🗑 Hapus</button>
+    <button class="tool" id="download">⬇ Download PNG</button>
+  </div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas"
+      width="1200" height="700"></canvas>
+  </div>
+
+  <p class="instructions">
+    Gunakan mouse atau layar sentuh untuk menggambar.
+    Karya dapat disimpan sebagai gambar PNG.
+  </p>
+</section>
+
+<footer>
+  © 2026 CREATIVE ARENA — Global Art Competition
+</footer>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+const color = document.getElementById("color");
+const size = document.getElementById("size");
+
+let drawing = false;
+let tool = "brush";
+let history = [];
+
+function initialize() {
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  history = [];
+  saveHistory();
+}
+
+function saveHistory() {
+  history.push(canvas.toDataURL());
+  if (history.length > 30) history.shift();
+}
+
+function getPosition(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * canvas.width / rect.width,
+    y: (e.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+
+canvas.addEventListener("pointerdown", (e) => {
+  drawing = true;
+  canvas.setPointerCapture(e.pointerId);
+
+  const p = getPosition(e);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = tool === "eraser" ? "#ffffff" : color.value;
+  ctx.lineWidth = size.value;
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!drawing) return;
+
+  const p = getPosition(e);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+});
+
+function stopDrawing() {
+  if (!drawing) return;
+  drawing = false;
+  ctx.closePath();
+  saveHistory();
+}
+
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("lostpointercapture", stopDrawing);
+
+document.getElementById("brush").onclick = () => {
+  tool = "brush";
+  document.getElementById("brush").classList.add("active");
+  document.getElementById("eraser").classList.remove("active");
+};
+
+document.getElementById("eraser").onclick = () => {
+  tool = "eraser";
+  document.getElementById("eraser").classList.add("active");
+  document.getElementById("brush").classList.remove("active");
+};
+
+document.getElementById("clear").onclick = () => {
+  if (!confirm("Hapus seluruh gambar?")) return;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  saveHistory();
+};
+
+document.getElementById("undo").onclick = () => {
+  if (history.length <= 1) return;
+
+  history.pop();
+  const previous = new Image();
+
+  previous.onload = () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(previous, 0, 0);
+  };
+
+  previous.src = history[history.length - 1];
+};
+
+document.getElementById("download").onclick = () => {
+  const link = document.createElement("a");
+  link.download = "creative-arena-art.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+};
+
+initialize();
+</script>
 
 </body>
 </html>
